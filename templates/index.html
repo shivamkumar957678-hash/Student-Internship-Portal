@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>EduuCation Portal</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div>
+📞 +91 9576784959
+</div>
+
+<div>
+✉️ support@eduucation.com
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logoBox">
+
+<img src="{{ url_for('static', filename='logo.png') }}"
+class="logo">
+
+<div>
+
+<h1>EduuCation</h1>
+
+<p>
+Internship & Skill Development Portal
+</p>
+
+</div>
+
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#">About Us</a>
+
+<a href="#">Courses</a>
+
+<a href="#">Internship</a>
+
+</nav>
+
+<div class="loginButtons">
+
+<button onclick="openAdmin()">
+
+Admin Login
+
+</button>
+
+<button onclick="openCenter()">
+
+Center Login
+
+</button>
+
+</div>
+
+</header>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal"
+id="loginModal">
+
+<div class="modalBox">
+
+<span class="close"
+onclick="closeModal()">
+
+×
+
+</span>
+
+<h2 id="loginTitle">
+
+Login
+
+</h2>
+
+<input type="text"
+id="username"
+placeholder="Username">
+
+<input type="password"
+id="password"
+placeholder="Password">
+
+<button class="loginBtn"
+onclick="loginUser()">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="heroLeft">
+
+<h2>
+
+Welcome to EduuCation
+
+</h2>
+
+<p>
+
+Internship & Training Portal
+
+</p>
+
+<button onclick="
+document.getElementById('register')
+.scrollIntoView()
+">
+
+Apply Internship
+
+</button>
+
+</div>
+
+<div class="heroRight">
+
+<img src="{{ url_for('static', filename='logo.png') }}"
+class="heroImg">
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="cardsContainer">
+
+<div class="card blueCard">
+
+<h3>Total Students</h3>
+
+<h1 id="totalStudents">0</h1>
+
+</div>
+
+<div class="card orangeCard">
+
+<h3>Pending Students</h3>
+
+<h1 id="pendingCount">0</h1>
+
+</div>
+
+<div class="card greenCard">
+
+<h3>Completed Students</h3>
+
+<h1 id="completeCount">0</h1>
+
+</div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section style="
+padding:20px;
+background:white;
+margin:30px;
+border-radius:20px;
+">
+
+<h2 style="color:#0047AB;">
+🔍 Search Student By ID
+</h2>
+
+<input type="text"
+id="searchID"
+placeholder="Enter Registration ID"
+style="
+padding:15px;
+width:300px;
+border-radius:10px;
+border:1px solid gray;
+">
+
+<button onclick="searchStudent()"
+style="
+padding:15px 25px;
+background:#0047AB;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+">
+
+Search
+
+</button>
+
+<div id="searchResult"
+style="
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+">
+
+</div>
+
+</section>
+
+<!-- NOTICE BOARD -->
+
+<section style="
+background:white;
+margin:30px;
+padding:30px;
+border-radius:20px;
+">
+
+<h2 style="color:#0047AB;">
+📢 Notice Board
+</h2>
+
+<marquee style="
+font-size:24px;
+color:red;
+font-weight:bold;
+">
+
+🔥 AI Internship Registration Open |
+🚀 Web Development Batch Started |
+🎓 Certificate Verification Available |
+💼 Cloud Computing Internship Live |
+📘 Machine Learning Internship Started
+
+</marquee>
+
+</section>
+
+<!-- VERIFY -->
+
+<section style="
+background:white;
+margin:30px;
+padding:30px;
+border-radius:20px;
+">
+
+<h2 style="color:#0047AB;">
+✅ Verify Certificate
+</h2>
+
+<input type="text"
+id="verifyID"
+placeholder="Enter Registration ID"
+style="
+padding:15px;
+width:300px;
+border-radius:10px;
+border:1px solid gray;
+">
+
+<button onclick="verifyCertificate()"
+style="
+padding:15px 25px;
+background:#0047AB;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+">
+
+Verify
+
+</button>
+
+<div id="verifyResult"
+style="
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+">
+
+</div>
+
+</section>
+
+<!-- REGISTRATION FORM -->
+
+<section class="formSection"
+id="register">
+
+<h2>
+
+🎓 Student Registration Form
+
+</h2>
+
+<form id="studentForm"
+enctype="multipart/form-data">
+
+<div class="grid">
+
+<input type="text"
+name="name"
+placeholder="Student Name"
+required>
+
+<input type="text"
+name="father"
+placeholder="Father Name"
+required>
+
+<input type="text"
+name="mother"
+placeholder="Mother Name"
+required>
+
+<select name="qualification">
+
+<option>10th</option>
+
+<option>12th</option>
+
+<option>Diploma</option>
+
+<option>B.Tech</option>
+
+</select>
+
+<!-- FINAL COURSE DROPDOWN -->
+
+<select name="course" required>
+
+<option value="">
+Select Course
+</option>
+
+<option>Python</option>
+
+<option>Web Development</option>
+
+<option>Data Science</option>
+
+<option>AI Internship</option>
+
+<option>Data Analytics</option>
+
+<option>Machine Learning</option>
+
+<option>Cloud Computing</option>
+
+<option>Frontend Development</option>
+
+<option>Backend Development</option>
+
+</select>
+
+<!-- COMPANY -->
+
+<select name="company" required>
+
+<option value="">
+Select Company
+</option>
+
+<option>TCS</option>
+
+<option>Infosys</option>
+
+<option>Wipro</option>
+
+<option>Google</option>
+
+<option>Microsoft</option>
+
+<option>Amazon</option>
+
+<option>Accenture</option>
+
+<option>Tech Mahindra</option>
+
+</select>
+
+<!-- DURATION -->
+
+<select name="duration" required>
+
+<option value="">
+Select Duration
+</option>
+
+<option>2 Months</option>
+
+<option>3 Months</option>
+
+<option>4 Months</option>
+
+<option>5 Months</option>
+
+<option>6 Months</option>
+
+</select>
+
+<input type="text"
+name="mobile"
+placeholder="+91 Mobile Number"
+required>
+
+<input type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+</div>
+
+<textarea name="address"
+placeholder="Full Address">
+
+</textarea>
+
+<input type="file"
+name="photo"
+required>
+
+<button type="submit"
+class="submitBtn">
+
+Submit Registration
+
+</button>
+
+</form>
+
+<div id="successBox"></div>
+
+</section>
+
+<!-- TABLE -->
+
+<section class="tableSection">
+
+<h2>
+
+Registered Students
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Course</th>
+
+<th>Mobile</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- DARK MODE -->
+
+<button onclick="toggleDarkMode()"
+style="
+position:fixed;
+right:20px;
+bottom:160px;
+padding:15px 20px;
+background:black;
+color:white;
+border:none;
+border-radius:12px;
+cursor:pointer;
+z-index:999;
+">
+
+🌙
+
+</button>
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/919576784959"
+target="_blank"
+style="
+position:fixed;
+right:20px;
+bottom:90px;
+background:#25D366;
+color:white;
+padding:18px;
+border-radius:50%;
+font-size:28px;
+text-decoration:none;
+z-index:999;
+">
+
+💬
+
+</a>
+
+<!-- FOOTER -->
+
+<footer style="
+text-align:center;
+padding:15px;
+background:#0047AB;
+color:white;
+font-size:18px;
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+z-index:999;
+">
+
+Made with ❤️ by Shivam Kumar
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

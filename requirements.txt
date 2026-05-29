@@ -1,0 +1,8 @@
+flask
+werkzeug
+flask-mail
+flask-sqlalchemy
+reportlab
+pillow
+firebase-admin
+twilio
